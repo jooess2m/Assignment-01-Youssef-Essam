@@ -10,11 +10,12 @@ while True:
         if "/" in date:
             month, day, year = date.split("/")
             month, day, year = int(month), int(day), int(year)
-        else:
+       else:
+            if "," not in date:
+                raise ValueError
             month_name, day, year = date.replace(",", "").split()
             month = months.index(month_name) + 1
             day, year = int(day), int(year)
-
         if not 1 <= month <= 12 or not 1 <= day <= 31 or year <= 0:
             continue
 
